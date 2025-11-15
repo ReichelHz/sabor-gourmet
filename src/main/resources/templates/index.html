@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Sabor Gourmet - Sistema de Reservas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow-sm" style="padding: 1rem 0;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shop me-2"></i>Sabor Gourmet
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/mesas">Mesas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reservas">Reservas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="hero-section" style="min-height: 650px; padding-top: 150px; padding-bottom: 120px;">
+        <div class="container text-center">
+            <i class="bi bi-shop logo-icon mb-4" style="font-size: 6rem; color: white;"></i>
+            <h1 class="display-3 fw-bold mb-3 text-white" th:text="${bienvenida}" style="font-size: 3.5rem;">Bienvenido a Sabor Gourmet</h1>
+            <p class="lead mb-3 text-white" style="font-size: 1.5rem;">Sistema Profesional de Reservas de Restaurantes</p>
+            <p class="mb-5 text-white" th:text="${descripcion}" style="font-size: 1.2rem;">Gestiona tus reservas de manera eficiente y moderna con nuestra plataforma integral</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="/clientes" class="btn btn-light btn-lg shadow-sm">
+                    <i class="bi bi-people"></i> Clientes
+                </a>
+                <a href="/mesas" class="btn btn-light btn-lg shadow-sm">
+                    <i class="bi bi-table"></i> Mesas
+                </a>
+                <a href="/reservas" class="btn btn-light btn-lg shadow-sm">
+                    <i class="bi bi-calendar-check"></i> Reservas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" style="margin-top: 80px;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="display-6 fw-bold">Características Principales</h2>
+                <p class="text-muted">Todo lo que necesitas para gestionar tu restaurante</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <i class="bi bi-calendar-check text-primary fs-1 mb-3"></i>
+                            <h3 class="h5 fw-semibold">Gestión de Reservas</h3>
+                            <p class="text-muted mb-0">Crea, edita y administra reservas de forma fácil y rápida. Controla disponibilidad en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <i class="bi bi-people text-primary fs-1 mb-3"></i>
+                            <h3 class="h5 fw-semibold">Base de Clientes</h3>
+                            <p class="text-muted mb-0">Mantén registro detallado de todos tus clientes con contacto y preferencias.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <i class="bi bi-table text-primary fs-1 mb-3"></i>
+                            <h3 class="h5 fw-semibold">Gestión de Mesas</h3>
+                            <p class="text-muted mb-0">Controla la disponibilidad, capacidad y estado de cada mesa de tu restaurante.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title mt-5">
+                <h2 class="display-6 fw-bold">Acceso Rápido</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="/clientes" class="text-decoration-none">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-people text-primary fs-1 mb-3"></i>
+                                <h4 class="h5 fw-semibold text-dark">Gestión de Clientes</h4>
+                                <p class="text-muted">Administra tu base de datos de clientes</p>
+                                <span class="btn btn-outline-primary btn-sm">Acceder <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="/mesas" class="text-decoration-none">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-table text-primary fs-1 mb-3"></i>
+                                <h4 class="h5 fw-semibold text-dark">Gestión de Mesas</h4>
+                                <p class="text-muted">Configura y gestiona las mesas</p>
+                                <span class="btn btn-outline-primary btn-sm">Acceder <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="/reservas" class="text-decoration-none">
+                        <div class="card h-100 border-primary">
+                            <div class="card-body p-4 text-center">
+                                <i class="bi bi-calendar-check text-primary fs-1 mb-3"></i>
+                                <h4 class="h5 fw-semibold text-dark">Mis Reservas</h4>
+                                <p class="text-muted">Visualiza y gestiona tus reservas</p>
+                                <span class="btn btn-outline-primary btn-sm">Acceder <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card cta-card text-center shadow-lg">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-heart fs-1 mb-3 text-white"></i>
+                        <h2 class="fw-bold mb-3 text-dark">¿Listo para Optimizar tus Reservas?</h2>
+                        <p class="mb-4 lead text-dark">Comienza a usar Sabor Gourmet hoy y gestiona tus reservas de forma profesional</p>
+                        <a href="/reservas/crear" class="btn btn-light btn-lg">
+                            <i class="bi bi-plus-circle"></i> Crear Primera Reserva
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <ul class="list-inline mb-3">
+                        <li class="list-inline-item mx-2"><a href="/clientes">Clientes</a></li>
+                        <li class="list-inline-item mx-2"><a href="/mesas">Mesas</a></li>
+                        <li class="list-inline-item mx-2"><a href="/reservas">Reservas</a></li>
+                        <li class="list-inline-item mx-2"><a href="#">Documentación</a></li>
+                        <li class="list-inline-item mx-2"><a href="#">Soporte</a></li>
+                    </ul>
+                    <p class="mb-1 text-muted">&copy; 2025 Sabor Gourmet. Todos los derechos reservados.</p>
+                    <p class="mb-0 small text-muted">Sistema de Reservas v1.0.0 | Construido con Spring Boot y Thymeleaf</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

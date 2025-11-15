@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Formulario Reserva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+    <link href="/css/reservas.css" rel="stylesheet">
+    <style>
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 700px;">
+        <a href="/reservas" class="btn btn-link text-decoration-none mb-3">
+            <i class="bi bi-arrow-left"></i> Volver a Reservas
+        </a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="text-center mb-4" th:text="${titulo}">Formulario Reserva</h1>
+
+                <form th:action="${accion == 'editar'} ? @{/reservas/{id}/editar(id=${reserva.id})} : @{/reservas/crear}" 
+                      method="post" th:object="${reserva}">
+                    
+                    <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                        <p class="mb-2">Por favor, corrija los errores del formulario:</p>
+                        <ul class="mb-0">
+                            <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Error</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cliente" class="form-label">Cliente *</label>
+                        <select class="form-select" id="cliente" th:field="*{cliente}" 
+                                th:classappend="${#fields.hasErrors('cliente')} ? 'is-invalid'" required>
+                            <option value="">-- Selecciona cliente --</option>
+                            <option th:each="cliente : ${clientes}" 
+                                    th:value="${cliente.id}" 
+                                    th:text="${cliente.nombreCompleto}">
+                                Cliente
+                            </option>
+                        </select>
+                        <div class="form-text">Cliente que realiza la reserva</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('cliente')}" 
+                              th:errors="*{cliente}">Error</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mesa" class="form-label">Mesa *</label>
+                        <select class="form-select" id="mesa" th:field="*{mesa}" 
+                                th:classappend="${#fields.hasErrors('mesa')} ? 'is-invalid'" required>
+                            <option value="">-- Selecciona mesa --</option>
+                            <option th:each="mesa : ${mesas}" 
+                                    th:value="${mesa.id}" 
+                                    th:text="'Mesa #' + ${mesa.numeroMesa} + ' (Capacidad: ' + ${mesa.capacidad} + ')'">
+                                Mesa
+                            </option>
+                        </select>
+                        <div class="form-text">Mesa a reservar</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('mesa')}" 
+                              th:errors="*{mesa}">Error</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="fechaReserva" class="form-label">Fecha de Reserva *</label>
+                            <input type="date" class="form-control" id="fechaReserva" th:field="*{fechaReserva}" 
+                                   th:classappend="${#fields.hasErrors('fechaReserva')} ? 'is-invalid'" required>
+                            <div class="form-text">Fecha de la reserva</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('fechaReserva')}" 
+                                  th:errors="*{fechaReserva}">Error</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="horaReserva" class="form-label">Hora de Reserva *</label>
+                            <input type="time" class="form-control" id="horaReserva" th:field="*{horaReserva}" 
+                                   th:classappend="${#fields.hasErrors('horaReserva')} ? 'is-invalid'" required>
+                            <div class="form-text">Hora de la reserva</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('horaReserva')}" 
+                                  th:errors="*{horaReserva}">Error</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cantidadPersonas" class="form-label">Cantidad de Personas *</label>
+                        <input type="number" class="form-control" id="cantidadPersonas" th:field="*{cantidadPersonas}" 
+                               th:classappend="${#fields.hasErrors('cantidadPersonas')} ? 'is-invalid'" 
+                               placeholder="Ej: 4" min="1" max="20" required>
+                        <div class="form-text">Número de personas para la reserva</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('cantidadPersonas')}" 
+                              th:errors="*{cantidadPersonas}">Error</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="observaciones" class="form-label">Notas Especiales</label>
+                        <textarea class="form-control" id="observaciones" th:field="*{observaciones}" rows="3"
+                                  placeholder="Ej: Celebración de cumpleaños, restricciones dietarias..."></textarea>
+                        <div class="form-text">Comentarios adicionales sobre la reserva</div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-center mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            <span th:if="${accion == 'editar'}">Actualizar Reserva</span>
+                            <span th:unless="${accion == 'editar'}">Crear Reserva</span>
+                        </button>
+                        <a href="/reservas" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

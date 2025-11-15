@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Gestión de Mesas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            margin: 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn-secondary {
+            background: #cbd5e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #a0aec0;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85em;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #48bb78;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #f56565;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-available {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-occupied {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .badge-reserved {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .badge-maintenance {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #718096;
+        }
+
+        /* Formulario CRUD */
+        .form-section {
+            position: sticky;
+            top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #f56565;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 0.95em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            background: white;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .edit-mode-badge {
+            background: #ed8936;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Volver al inicio</a>
+
+        <div class="header">
+            <h1 th:text="${titulo}">Gestión de Mesas</h1>
+        </div>
+
+        <div th:if="${exito}" class="alert alert-success" th:text="${exito}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" th:text="${totalMesas}">0</div>
+                <div class="stat-label">Total de Mesas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" th:text="${mesasDisponibles}">0</div>
+                <div class="stat-label">Disponibles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" th:text="${mesasOcupadas}">0</div>
+                <div class="stat-label">Ocupadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" th:text="${capacidadTotal}">0</div>
+                <div class="stat-label">Capacidad Total</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- Tabla de Mesas -->
+            <div class="card">
+                <h2>Lista de Mesas</h2>
+                
+                <div th:if="${mesas.size() > 0}" class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Capacidad</th>
+                                <th>Ubicación</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="mesa : ${mesas}">
+                                <td>
+                                    <strong th:text="'Mesa #' + ${mesa.numeroMesa}">Mesa #1</strong>
+                                </td>
+                                <td th:text="${mesa.capacidad} + ' personas'">4 personas</td>
+                                <td th:text="${mesa.ubicacion}">Interior</td>
+                                <td>
+                                    <span th:if="${mesa.estado == 'DISPONIBLE'}" class="badge badge-available">Disponible</span>
+                                    <span th:if="${mesa.estado == 'OCUPADA'}" class="badge badge-occupied">Ocupada</span>
+                                    <span th:if="${mesa.estado == 'RESERVADA'}" class="badge badge-reserved">Reservada</span>
+                                    <span th:if="${mesa.estado == 'MANTENIMIENTO'}" class="badge badge-maintenance">Mantenimiento</span>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <a th:href="@{/mesas/{id}(id=${mesa.id})}" class="btn btn-primary btn-sm">Ver</a>
+                                        <a th:href="@{/mesas/editar/{id}(id=${mesa.id})}" class="btn btn-warning btn-sm">Editar</a>
+                                        <form th:action="@{/mesas/eliminar/{id}(id=${mesa.id})}" method="post" style="display: inline;"
+                                              onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta mesa?');">
+                                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div th:if="${mesas.size() == 0}" class="empty-state">
+                    <p>No hay mesas registradas. Utiliza el formulario para agregar una nueva mesa.</p>
+                </div>
+            </div>
+
+            <!-- Formulario CRUD -->
+            <div class="form-section">
+                <div class="card">
+                    <div class="form-header">
+                        <h2 th:text="${mesa.id != null ? 'Editar Mesa' : 'Nueva Mesa'}">Nueva Mesa</h2>
+                        <span th:if="${mesa.id != null}" class="edit-mode-badge">Modo Edición</span>
+                    </div>
+
+                    <form th:action="@{/mesas/guardar}" th:object="${mesa}" method="post" class="needs-validation" novalidate>
+                        
+                        <input type="hidden" th:field="*{id}">
+
+                        <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <h6 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Errores de Validación</h6>
+                            <ul class="mb-0">
+                                <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Error</li>
+                            </ul>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="numeroMesa" class="form-label">Número de Mesa <span class="text-danger">*</span></label>
+                            <input type="number" 
+                                   th:field="*{numeroMesa}" 
+                                   id="numeroMesa" 
+                                   class="form-control" 
+                                   th:classappend="${#fields.hasErrors('numeroMesa')} ? 'is-invalid'"
+                                   min="1"
+                                   required
+                                   placeholder="Ej: 1">
+                            <div class="form-text">Identificador único de la mesa</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('numeroMesa')}" 
+                                 th:errors="*{numeroMesa}">Error en número de mesa</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capacidad" class="form-label">Capacidad <span class="text-danger">*</span></label>
+                            <input type="number" 
+                                   th:field="*{capacidad}" 
+                                   id="capacidad" 
+                                   class="form-control" 
+                                   th:classappend="${#fields.hasErrors('capacidad')} ? 'is-invalid'"
+                                   min="1"
+                                   max="20"
+                                   required
+                                   placeholder="Ej: 4">
+                            <div class="form-text">Número de personas que puede acomodar (1-20)</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('capacidad')}" 
+                                 th:errors="*{capacidad}">Error en capacidad</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ubicacion" class="form-label">Ubicación <span class="text-danger">*</span></label>
+                            <select th:field="*{ubicacion}" id="ubicacion" 
+                                    class="form-select" 
+                                    th:classappend="${#fields.hasErrors('ubicacion')} ? 'is-invalid'"
+                                    required>
+                                <option value="">Seleccione una ubicación</option>
+                                <option value="Interior">Interior</option>
+                                <option value="Terraza">Terraza</option>
+                                <option value="VIP">VIP</option>
+                                <option value="Exterior">Exterior</option>
+                                <option value="Barra">Barra</option>
+                            </select>
+                            <div class="form-text">Zona donde se encuentra la mesa</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('ubicacion')}" 
+                                 th:errors="*{ubicacion}">Error en ubicación</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="estado" class="form-label">Estado <span class="text-danger">*</span></label>
+                            <select th:field="*{estado}" id="estado" 
+                                    class="form-select" 
+                                    th:classappend="${#fields.hasErrors('estado')} ? 'is-invalid'"
+                                    required>
+                                <option value="DISPONIBLE">Disponible</option>
+                                <option value="OCUPADA">Ocupada</option>
+                                <option value="RESERVADA">Reservada</option>
+                                <option value="MANTENIMIENTO">Mantenimiento</option>
+                            </select>
+                            <div class="form-text">Estado actual de la mesa</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('estado')}" 
+                                 th:errors="*{estado}">Error en estado</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea th:field="*{descripcion}" 
+                                      id="descripcion" 
+                                      class="form-control" 
+                                      th:classappend="${#fields.hasErrors('descripcion')} ? 'is-invalid'"
+                                      rows="3"
+                                      placeholder="Características especiales de la mesa (opcional)"></textarea>
+                            <div class="form-text">Información adicional sobre la mesa</div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('descripcion')}" 
+                                 th:errors="*{descripcion}">Error en descripción</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i>
+                                <span th:text="${mesa.id != null ? 'Actualizar Mesa' : 'Guardar Mesa'}">Guardar</span>
+                            </button>
+                            <a th:if="${mesa.id != null}" 
+                               href="/mesas" 
+                               class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Validación de formulario Bootstrap
+        (function () {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Styles for reservas forms extracted from formulario-reserva.html */
+body {
+  font-family: 'Montserrat', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: #f5f5f5;
+  padding: 20px;
+}
+.container { max-width: 700px; margin: 0 auto; }
+.back-link { display:inline-block; margin-bottom:20px; color:#2EA3F2; text-decoration:none; }
+.back-link:hover { text-decoration: underline; }
+.form-container { background:white; padding:40px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+h1 { color:#333; margin-bottom:30px; text-align:center; }
+.form-group { margin-bottom:20px; }
+label { display:block; margin-bottom:8px; color:#333; font-weight:600; }
+input, select, textarea { width:100%; padding:12px; border:1px solid #ddd; border-radius:5px; font-size:0.95em; font-family:inherit; transition:border-color .3s ease; }
+input:focus, select:focus, textarea:focus { outline:none; border-color:#2EA3F2; box-shadow:0 0 0 3px rgba(46,163,242,0.15); }
+textarea { resize:vertical; min-height:80px; }
+.error-message { color:#f56565; font-size:0.85em; margin-top:5px; }
+.form-group.has-error input, .form-group.has-error select { border-color:#f56565; }
+.form-hint { color:#718096; font-size:0.85em; margin-top:5px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.button-group { display:flex; gap:10px; justify-content:center; margin-top:30px; }
+.btn { padding:12px 30px; border:none; border-radius:5px; cursor:pointer; font-size:0.95em; transition:all .3s ease; text-decoration:none; display:inline-block; }
+.btn-primary { background: linear-gradient(135deg,#1f8fd9 0%,#0ea5e9 100%); color:white; }
+.btn-primary:hover { background:#1f8fd9; transform: translateY(-2px); }
+.btn-secondary { background:#cbd5e0; color:#333; }
+.btn-secondary:hover { background:#a0aec0; }
+.alert { padding:15px; border-radius:5px; margin-bottom:20px; }
+.alert-error { background:#fed7d7; color:#742a2a; border-left:4px solid #f56565; }
+@media (max-width:600px){ .form-container{ padding:20px; } .form-row{ grid-template-columns:1fr; } .button-group{ flex-direction:column; } .btn{ width:100%; } }

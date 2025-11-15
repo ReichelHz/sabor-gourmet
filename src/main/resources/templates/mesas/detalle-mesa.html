@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Detalles de la Mesa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .detail-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .detail-row {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #718096;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .value {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-danger {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+        }
+
+        .btn-secondary {
+            background: #cbd5e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #a0aec0;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 600px) {
+            .detail-container {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 600px;">
+        <a href="/mesas" class="btn btn-link text-decoration-none mb-3">
+            <i class="bi bi-arrow-left"></i> Volver a Mesas
+        </a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="text-center mb-4" th:text="${titulo}">Detalles de la Mesa</h1>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="text-muted small mb-1">ID</div>
+                    <div class="fs-5" th:text="${mesa.id}">1</div>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="text-muted small mb-1">Número de Mesa</div>
+                    <div class="fs-5" th:text="'Mesa #' + ${mesa.numeroMesa}">Mesa #1</div>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="text-muted small mb-1">Capacidad</div>
+                    <div class="fs-5" th:text="${mesa.capacidad} + ' personas'">4 personas</div>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="text-muted small mb-1">Estado de Disponibilidad</div>
+                    <div class="fs-5">
+                        <span th:if="${mesa.disponible}" class="badge bg-success">Disponible</span>
+                        <span th:unless="${mesa.disponible}" class="badge bg-danger">No Disponible</span>
+                    </div>
+                </div>
+
+                <div class="mb-3 pb-3 border-bottom">
+                    <div class="text-muted small mb-1">Fecha de Creación</div>
+                    <div class="fs-5" th:text="${#temporals.format(mesa.fechaCreacion, 'dd/MM/yyyy HH:mm')}">
+                        01/01/2025 10:30
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small mb-1">Última Actualización</div>
+                    <div class="fs-5" th:text="${#temporals.format(mesa.fechaActualizacion, 'dd/MM/yyyy HH:mm')}">
+                        01/01/2025 10:30
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-center mt-4 flex-wrap">
+                    <a th:href="@{/mesas/{id}/editar(id=${mesa.id})}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-pencil"></i> Editar Mesa
+                    </a>
+                    <form th:action="@{/mesas/{id}/disponibilidad(id=${mesa.id})}" 
+                          method="post" class="d-inline">
+                        <input type="hidden" name="disponible" 
+                               th:value="${!mesa.disponible}">
+                        <button type="submit" class="btn btn-warning btn-sm" 
+                                th:text="${mesa.disponible} ? 'Marcar No Disponible' : 'Marcar Disponible'">
+                            Cambiar Disponibilidad
+                        </button>
+                    </form>
+                    <a href="/mesas" class="btn btn-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

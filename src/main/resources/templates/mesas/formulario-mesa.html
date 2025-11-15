@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Formulario Mesa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .form-group.has-error input,
+        .form-group.has-error select {
+            border-color: #f56565;
+        }
+
+        .form-hint {
+            color: #718096;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #cbd5e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #a0aec0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #f56565;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 600px;">
+        <a href="/mesas" class="btn btn-link text-decoration-none mb-3">
+            <i class="bi bi-arrow-left"></i> Volver a Mesas
+        </a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="text-center mb-4" th:text="${titulo}">Formulario Mesa</h1>
+
+                <form th:action="${accion == 'editar'} ? @{/mesas/{id}/editar(id=${mesa.id})} : @{/mesas/crear}" 
+                      method="post" th:object="${mesa}">
+                    
+                    <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                        <p class="mb-2">Por favor, corrija los errores del formulario:</p>
+                        <ul class="mb-0">
+                            <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Error</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="numeroMesa" class="form-label">Número de Mesa *</label>
+                        <input type="number" class="form-control" id="numeroMesa" th:field="*{numeroMesa}" 
+                               th:classappend="${#fields.hasErrors('numeroMesa')} ? 'is-invalid'" 
+                               placeholder="Ej: 1" min="1" required>
+                        <div class="form-text">Número único para identificar la mesa</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('numeroMesa')}" 
+                              th:errors="*{numeroMesa}">Error</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="capacidad" class="form-label">Capacidad de Personas *</label>
+                        <select class="form-select" id="capacidad" th:field="*{capacidad}" 
+                                th:classappend="${#fields.hasErrors('capacidad')} ? 'is-invalid'" required>
+                            <option value="">-- Selecciona capacidad --</option>
+                            <option value="2">2 personas</option>
+                            <option value="4">4 personas</option>
+                            <option value="6">6 personas</option>
+                            <option value="8">8 personas</option>
+                            <option value="10">10 personas</option>
+                            <option value="12">12 personas</option>
+                        </select>
+                        <div class="form-text">Máximo de personas que puede acomodar</div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('capacidad')}" 
+                              th:errors="*{capacidad}">Error</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="disponible" th:field="*{disponible}">
+                            <label class="form-check-label" for="disponible">
+                                Disponible para reservas
+                            </label>
+                        </div>
+                        <div class="form-text">Marca si la mesa está disponible para ser reservada</div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-center mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i>
+                            <span th:if="${accion == 'editar'}">Actualizar Mesa</span>
+                            <span th:unless="${accion == 'editar'}">Crear Mesa</span>
+                        </button>
+                        <a href="/mesas" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
